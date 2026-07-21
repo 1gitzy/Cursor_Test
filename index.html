@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人工智能发展史 · AI Evolution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0f14;
+      --paper: #f4f0e8;
+      --accent: #c45c26;
+      --accent-soft: rgba(196, 92, 38, 0.12);
+      --muted: #5c6470;
+      --line: rgba(10, 15, 20, 0.12);
+      --glow: rgba(196, 92, 38, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, var(--accent-soft), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(10, 15, 20, 0.04), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4rem clamp(1.5rem, 5vw, 6rem);
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+      }
+    }
+
+    .hero-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.35s;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 28rem;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-self: end;
+      align-self: center;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats {
+        justify-self: start;
+        text-align: left;
+        margin-top: 3rem;
+      }
+    }
+
+    .stat {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .stat:nth-child(1) { animation-delay: 0.6s; }
+    .stat:nth-child(2) { animation-delay: 0.75s; }
+    .stat:nth-child(3) { animation-delay: 0.9s; }
+
+    .stat-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem, 5vw, 3rem) 6rem;
+    }
+
+    .section-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--line));
+    }
+
+    .event {
+      position: relative;
+      padding: 0 0 3.5rem 2rem;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .event.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -2rem;
+      top: 0.55rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--accent);
+      transform: translateX(-4px);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .event-year {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .event h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .event p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 52ch;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--line);
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pillar:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--glow);
+    }
+
+    .pillar-icon {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid var(--line);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div>
+      <p class="hero-label">Artificial Intelligence · 1950 — 2026</p>
+      <h1>人工智能<br><em>发展简史</em></h1>
+      <p class="hero-desc">
+        从图灵测试到生成式 AI，从符号推理到大规模神经网络——
+        人工智能用七十余年时间，逐步重塑人类理解智能的方式。
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1950</div>
+        <div class="stat-label">图灵提出「机器能思考吗」</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2012</div>
+        <div class="stat-label">深度学习 ImageNet 突破</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2022+</div>
+        <div class="stat-label">大语言模型时代开启</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-title">Timeline / 里程碑</p>
+
+    <div class="timeline">
+      <article class="event">
+        <div class="event-year">1950 · 1956</div>
+        <h2>起源与命名</h2>
+        <p>
+          艾伦·图灵发表《计算机器与智能》，提出图灵测试。
+          1956 年达特茅斯会议正式提出「人工智能」一词，标志着 AI 作为独立学科诞生。
+        </p>
+      </article>
+
+      <article class="event">
+        <div class="event-year">1960s — 1980s</div>
+        <h2>符号主义与专家系统</h2>
+        <p>
+          研究者相信智能可通过逻辑规则模拟。专家系统在医疗诊断、
+          化学分析等领域取得商业成功，但也暴露了知识获取瓶颈与「AI 寒冬」的周期性挫折。
+        </p>
+      </article>
+
+      <article class="event">
+        <div class="event-year">1986 — 2006</div>
+        <h2>神经网络复兴</h2>
+        <p>
+          反向传播算法推动多层感知机训练；Hinton 等人提出深度信念网络，
+          为后续深度学习浪潮奠定理论与工程基础。
+        </p>
+      </article>
+
+      <article class="event">
+        <div class="event-year">2012 — 2017</div>
+        <h2>深度学习爆发</h2>
+        <p>
+          AlexNet 在 ImageNet 竞赛中大幅领先，计算机视觉进入新纪元。
+          AlphaGo 击败李世石，Transformer 架构在 2017 年问世，彻底改变了 NLP 范式。
+        </p>
+      </article>
+
+      <article class="event">
+        <div class="event-year">2020 — 2023</div>
+        <h2>大模型与生成式 AI</h2>
+        <p>
+          GPT-3 展现涌现能力，ChatGPT 让 AI 走入大众生活。
+          多模态模型（GPT-4V、Midjourney、Sora）使 AI 能看、能听、能创作。
+        </p>
+      </article>
+
+      <article class="event">
+        <div class="event-year">2024 — 2026</div>
+        <h2>Agent 与自主智能</h2>
+        <p>
+          AI Agent 能够规划、调用工具、完成复杂任务。
+          推理模型（o1、DeepSeek-R1）强化逻辑能力，AI 正从「对话助手」
+          演进为「自主协作者」。
+        </p>
+      </article>
+    </div>
+
+    <p class="section-title" style="margin-top: 5rem;">Core Pillars / 核心方向</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">01</div>
+        <h3>机器学习</h3>
+        <p>让机器从数据中自动学习规律，是当代 AI 的引擎。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">02</div>
+        <h3>自然语言处理</h3>
+        <p>理解、生成人类语言，是大模型最直观的能力展现。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">03</div>
+        <h3>计算机视觉</h3>
+        <p>图像识别、目标检测、视频理解，赋能安防、医疗、自动驾驶。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">04</div>
+        <h3>强化学习</h3>
+        <p>通过奖励信号优化决策，驱动游戏 AI 与机器人控制。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Cursor_Test · AI 发展简史页面</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="https://github.com/1gitzy/Cursor_Test" target="_blank" rel="noopener">github.com/1gitzy/Cursor_Test</a>
+    </p>
+  </footer>
+
+  <script>
+    const events = document.querySelectorAll(".event");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+    events.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
